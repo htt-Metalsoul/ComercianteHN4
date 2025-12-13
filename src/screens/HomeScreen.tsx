@@ -10,43 +10,43 @@ const menuItems = [
   {
     title: "Mi Perfil",
     description: "Gestiona tu cuenta y configuración",
-    image: require("../imagene/assets/images/onboarding/welcome.png"), 
+    //image: require("../imagene/assets/images/onboarding/welcome.png"), 
     screen: "Perfil", 
   },
   {
     title: "Formalización Paso a Paso",
     description: "Guía completa del proceso de formalización",
-    image: require("../imagene/assets/images/icons/camara.png"), 
+    //image: require("../imagene/assets/images/icons/camara.png"), 
     screen: "Guia",
   },
   {
     title: "Documentos Necesarios", 
     description: "Lista de documentos requeridos para cada trámite",
-    image: require("../imagene/assets/images/icons/documentos.png"), 
+    //image: require("../imagene/assets/images/icons/documentos.png"), 
     screen: "Documentos",
   },
   {
     title: "Simulador de Costos",
     description: "Calcula los costos aproximados de formalización", 
-    image: require("../imagene/assets/images/icons/costos.png"), 
+    //image: require("../imagene/assets/images/icons/costos.png"), 
     screen: "Simulador",
   },
   {
     title: "Checklist de Trámites",
     description: "Sigue tu progreso y marca trámites completados",
-    image: require("../imagene/assets/images/icons/checklist.png"), 
+    //image: require("../imagene/assets/images/icons/checklist.png"), 
     screen: "Checklist", 
   },
   {
     title: "Recursos y Apoyo",
     description: "Capacitaciones, plantillas y asesoría",
-    image: require("../imagene/assets/images/icons/recursos.png"), 
+    //image: require("../imagene/assets/images/icons/recursos.png"), 
     screen: "Recursos",
   },
   {
     title: "Preguntas Frecuentes",
     description: "Respuestas a dudas comunes sobre formalización",
-    image: require("../imagene/assets/images/icons/notario.png"), 
+    //image: require("../imagene/assets/images/icons/notario.png"), 
     screen: "FAQ",
   },
 ];
@@ -109,7 +109,7 @@ export default function HomeScreen() {
             style={[styles.menuCard, { backgroundColor: colors.card }]}
           >
             <Image 
-              source={item.image}
+              //source={item.image}
               style={styles.menuImage}
               resizeMode="contain"
             />

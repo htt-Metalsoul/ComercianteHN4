@@ -15,17 +15,17 @@ const onboardingSteps = [
   {
     title: "Bienvenido a ComercianteHN",
     description: "Tu guía completa para impulsar tu emprendimiento en Honduras",
-    image: require("../../assets/images/rocket.png"), 
+    //image: require("../../assets/images/rocket.png"), 
   },
   {
     title: "Formalización Paso a Paso", 
     description: "Te guiamos en cada etapa del proceso de creación y formalización de tu negocio",
-    image: require("../../assets/images/list.png"), 
+   // image: require("../../assets/images/list.png"), 
   },
   {
     title: "Recursos y Apoyo",
     description: "Accede a plantillas, capacitaciones y asesoría especializada", 
-    image: require("../../assets/images/help.png"), 
+   // image: require("../../assets/images/help.png"), 
   },
 ];
 
@@ -57,7 +57,7 @@ export default function OnboardingScreen() {
     <View style={[styles.container, { backgroundColor: colors.background }]}>
       <View style={styles.content}>
         <Image 
-          source={onboardingSteps[currentStep].image}
+         // source={onboardingSteps[currentStep].image}
           style={styles.image}
           resizeMode="contain"
         />

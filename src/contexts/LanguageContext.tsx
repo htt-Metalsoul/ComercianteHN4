@@ -9,6 +9,7 @@ type Language = 'es'| 'en' | 'fr' | 'de';
 type LanguageContextProps = {
     language: Language;
     changeLanguage: (lng: Language) => void;
+    i18n: any; 
 }
 
 const i18n = new I18n(translations);
@@ -44,9 +45,9 @@ export const LanguageProvider = ({children}: {children: React.ReactNode}) => {
     }
 
     return(
-        <LanguageContext.Provider value={{language, changeLanguage}}>
-            {children}
-        </LanguageContext.Provider>
+<LanguageContext.Provider value={{ language, changeLanguage, i18n }}>
+    {children}
+</LanguageContext.Provider>
     );
 }
 

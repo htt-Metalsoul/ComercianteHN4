@@ -1,46 +1,53 @@
-// src/screens/HomeScreen.tsx
 import React from "react";
-import { View, Text, StyleSheet, ScrollView } from "react-native";
+import { View, Text, StyleSheet, ScrollView, Image } from "react-native"; 
 import { useNavigation } from "@react-navigation/native";
 import { useAppSelector } from "../store/hooks";
 import { useTheme } from "../contexts/ThemeContext";
 import { getThemeColors } from "../utils/theme";
 import CustomButton from "../components/CustomButton";
-import { MaterialIcons } from "@expo/vector-icons";
 
 const menuItems = [
-
+  {
+    title: "Mi Perfil",
+    description: "Gestiona tu cuenta y configuración",
+    image: require("../imagene/assets/images/onboarding/welcome.png"), 
+    screen: "Perfil", 
+  },
   {
     title: "Formalización Paso a Paso",
     description: "Guía completa del proceso de formalización",
-    icon: "list-alt" as const,
+    image: require("../imagene/assets/images/icons/camara.png"), 
     screen: "Guia",
   },
   {
     title: "Documentos Necesarios", 
     description: "Lista de documentos requeridos para cada trámite",
-    icon: "description" as const,
+    image: require("../imagene/assets/images/icons/documentos.png"), 
     screen: "Documentos",
   },
-  
-
   {
     title: "Simulador de Costos",
     description: "Calcula los costos aproximados de formalización", 
-    icon: "calculate" as const,
+    image: require("../imagene/assets/images/icons/costos.png"), 
     screen: "Simulador",
   },
   {
     title: "Checklist de Trámites",
     description: "Sigue tu progreso y marca trámites completados",
-    icon: "check-box" as const,
+    image: require("../imagene/assets/images/icons/checklist.png"), 
     screen: "Checklist", 
   },
   {
     title: "Recursos y Apoyo",
     description: "Capacitaciones, plantillas y asesoría",
-    icon: "help-outline" as const,
+    image: require("../imagene/assets/images/icons/recursos.png"), 
     screen: "Recursos",
+  },
+  {
+    title: "Preguntas Frecuentes",
+    description: "Respuestas a dudas comunes sobre formalización",
+    image: require("../imagene/assets/images/icons/notario.png"), 
+    screen: "FAQ",
   },
 ];
 
@@ -51,7 +58,6 @@ export default function HomeScreen() {
   const { theme } = useTheme();
   const colors = getThemeColors(theme);
 
-  
   const safeProgress = progress || { 
     tramites: [], 
     completedCount: 0, 
@@ -95,18 +101,17 @@ export default function HomeScreen() {
         </View>
       </View>
 
-      {/* Menu Grid */}
+      {/* Menu Grid - 2 columnas */}
       <View style={styles.menuGrid}>
         {menuItems.map((item, index) => (
           <View 
             key={index} 
             style={[styles.menuCard, { backgroundColor: colors.card }]}
           >
-            <MaterialIcons 
-              name={item.icon} 
-              size={48} 
-              color={colors.primary} 
-              style={styles.menuIcon}
+            <Image 
+              source={item.image}
+              style={styles.menuImage}
+              resizeMode="contain"
             />
             <Text style={[styles.menuTitle, { color: colors.text }]}>
               {item.title}
@@ -118,6 +123,7 @@ export default function HomeScreen() {
               title="Ver más"
               onPress={() => navigation.navigate(item.screen)}
               variant="primary"
+             // style={styles.menuButton} 
             />
           </View>
         ))}
@@ -188,29 +194,42 @@ const styles = StyleSheet.create({
   },
   menuGrid: {
     padding: 16,
+    flexDirection: "row",
+    flexWrap: "wrap",
+    justifyContent: "space-between",
     gap: 16,
   },
   menuCard: {
+    width: "50%", 
     borderRadius: 16,
-    padding: 20,
+    padding: 16,
     shadowColor: "#000",
     shadowOffset: { width: 0, height: 2 },
     shadowOpacity: 0.08,
     shadowRadius: 8,
     elevation: 2,
+    alignItems: "center",
   },
-  menuIcon: {
+  menuImage: {
+    width: 60,
+    height: 60,
     marginBottom: 12,
   },
   menuTitle: {
-    fontSize: 18,
+    fontSize: 16,
     fontWeight: "600",
     marginBottom: 8,
+    textAlign: "center",
   },
   menuDescription: {
-    fontSize: 14,
-    marginBottom: 16,
-    lineHeight: 20,
+    fontSize: 12,
+    marginBottom: 12,
+    lineHeight: 16,
+    textAlign: "center",
+  },
+  menuButton: {
+    paddingVertical: 8,
+    paddingHorizontal: 12,
   },
   infoCard: {
     margin: 16,

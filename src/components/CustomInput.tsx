@@ -13,13 +13,17 @@ import { useTheme } from "../contexts/ThemeContext";
 import { getThemeColors } from "../utils/theme";
 
 type Props = {
-    required? : boolean;
-    type?: 'text' | 'email' | 'password' | 'number';
-    value: string;
-    placeholder : string;
-    onChange: (text: string) => void;
+  required? : boolean;
+  type?: 'text' | 'email' | 'password' | 'number';
+  value: string;
+  placeholder : string;
+  onChange: (text: string) => void;
+  autoCapitalize?: 'none' | 'sentences' | 'words' | 'characters';
+  keyboardType?: KeyboardTypeOptions;
+  secureTextEntry?: boolean;
+  accessibilityLabel?: string;
+  accessibilityHint?: string;
 }
-
 export default function CustomInput ({type = "text", required, value, placeholder, onChange}: Props){
     const [isSecureText, setIsSecureText] = useState(type === "password");
     const isPasswordField = type === 'password';

@@ -162,7 +162,7 @@ const styles = StyleSheet.create({
     gap: 8,
   },
   toggleContainer: {
-    flexDirection: "row",
+    flexDirection: "column",
     gap: 12,
   },
 });

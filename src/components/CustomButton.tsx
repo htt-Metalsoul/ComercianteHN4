@@ -11,6 +11,9 @@ interface CustomButtonProps {
   onPress: () => void;
   variant?: Variant;
   disabled?: boolean;
+  accessibilityLabel?: string;
+  accessibilityHint?: string;
+  accessibilityState?: { disabled?: boolean; selected?: boolean };
 }
 
 export default function CustomButton({

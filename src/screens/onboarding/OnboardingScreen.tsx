@@ -1,4 +1,4 @@
-
+// src/screens/onboarding/OnboardingScreen.tsx - MODIFICADO
 import React, { useState } from "react";
 import { View, Text, StyleSheet } from "react-native";
 import { useNavigation } from "@react-navigation/native";
@@ -6,24 +6,26 @@ import { useAppDispatch } from "../../store/hooks";
 import { setUserProfile } from "../../store/userSlice";
 import CustomButton from "../../components/CustomButton";
 import { useTheme } from "../../contexts/ThemeContext";
+import { useLanguage } from "../../contexts/LanguageContext";
 import { getThemeColors } from "../../utils/theme";
-import { MaterialIcons } from "@expo/vector-icons"; 
+import { setHasSeenOnboarding } from "../../utils/onboarding";
+import { Image } from "react-native"; 
 
 const onboardingSteps = [
   {
     title: "Bienvenido a ComercianteHN",
     description: "Tu guía completa para impulsar tu emprendimiento en Honduras",
-    icon: "rocket-launch" as const, 
+    image: require("../../assets/images/rocket.png"), 
   },
   {
     title: "Formalización Paso a Paso", 
-    description: "Te guiamos en cada etapa del proceso de creacion y formalización de tu negocio",
-    icon: "list-alt" as const, 
+    description: "Te guiamos en cada etapa del proceso de creación y formalización de tu negocio",
+    image: require("../../assets/images/list.png"), 
   },
   {
     title: "Recursos y Apoyo",
     description: "Accede a plantillas, capacitaciones y asesoría especializada", 
-    icon: "help-outline" as const, 
+    image: require("../../assets/images/help.png"), 
   },
 ];
 
@@ -32,30 +34,32 @@ export default function OnboardingScreen() {
   const navigation = useNavigation<any>();
   const dispatch = useAppDispatch();
   const { theme } = useTheme();
+  const { i18n} = useLanguage();
   const colors = getThemeColors(theme);
 
-  const handleNext = () => {
+  const handleNext = async () => {
     if (currentStep < onboardingSteps.length - 1) {
       setCurrentStep(currentStep + 1);
     } else {
+      await setHasSeenOnboarding(); 
       dispatch(setUserProfile({ hasStartedTramites: false }));
-      navigation.navigate("PreferenceSelection");
+      navigation.navigate("Login"); 
     }
   };
 
-  const handleSkip = () => {
+  const handleSkip = async () => {
+    await setHasSeenOnboarding(); 
     dispatch(setUserProfile({ hasStartedTramites: false }));
-    navigation.navigate("PreferenceSelection");
+    navigation.navigate("Login");
   };
 
   return (
     <View style={[styles.container, { backgroundColor: colors.background }]}>
       <View style={styles.content}>
-        <MaterialIcons 
-          name={onboardingSteps[currentStep].icon} 
-          size={120} 
-          color={colors.primary} 
-          style={styles.icon}
+        <Image 
+          source={onboardingSteps[currentStep].image}
+          style={styles.image}
+          resizeMode="contain"
         />
         
         <View style={styles.textContainer}>
@@ -112,7 +116,9 @@ const styles = StyleSheet.create({
     paddingBottom: 40,
     justifyContent: "space-between",
   },
-  icon: {
+  image: { 
+    width: 200,
+    height: 200,
     alignSelf: "center",
     marginBottom: 40,
   },

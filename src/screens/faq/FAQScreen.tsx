@@ -1,4 +1,4 @@
-// src/screens/faq/FAQScreen.tsx
+
 import React, { useState } from "react";
 import { View, Text, StyleSheet, ScrollView } from "react-native";
 import { useTheme } from "../../contexts/ThemeContext";

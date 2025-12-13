@@ -1,4 +1,3 @@
-// src/utils/translations.ts
 export const translations = {
   en: {
     welcome: 'Welcome',

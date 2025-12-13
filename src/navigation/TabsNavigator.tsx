@@ -1,15 +1,17 @@
-
 import React from "react";
 import { createBottomTabNavigator } from "@react-navigation/bottom-tabs";
 import { MaterialIcons } from "@expo/vector-icons";
 import { useTheme } from "../contexts/ThemeContext";
 import { getThemeColors } from "../utils/theme";
+import { Image } from "react-native"; 
 import HomeScreen from "../screens/HomeScreen";
 import FormalizacionGuideScreen from "../screens/formalizacion/FormalizacionGuideScreen";
 import ChecklistScreen from "../screens/checklist/ChecklistScreen"; 
 import RecursosScreen from "../screens/recursos/RecursosScreen";
 import PerfilScreen from "../screens/perfil/PerfilScreen";
-import DocumentosScreen from "../screens/documentos/DocumentosScreen"; 
+import DocumentosScreen from "../screens/documentos/DocumentosScreen";
+import FAQScreen from "../screens/faq/FAQScreen"; 
+import SimuladorScreen from "../screens/simulador/SimuladorScreen"; 
 
 export type TabsParamList = {
   Home: undefined;
@@ -17,7 +19,9 @@ export type TabsParamList = {
   Checklist: undefined;
   Recursos: undefined;
   Perfil: undefined;
-  Documentos: undefined; 
+  Documentos: undefined;
+  FAQ: undefined; 
+  Simulador: undefined; 
 };
 
 const Tab = createBottomTabNavigator<TabsParamList>();
@@ -37,6 +41,7 @@ export default function TabsNavigator() {
           borderTopColor: colors.border,
         },
       }}
+      initialRouteName="Home"
     >
       <Tab.Screen
         name="Home"
@@ -69,6 +74,16 @@ export default function TabsNavigator() {
         }}
       />
       <Tab.Screen
+        name="Simulador" 
+        component={SimuladorScreen}
+        options={{
+          title: "Simulador",
+          tabBarIcon: ({ color, size }) => (
+            <MaterialIcons name="calculate" size={size} color={color} />
+          ),
+        }}
+      />
+      <Tab.Screen
         name="Recursos"
         component={RecursosScreen}
         options={{
@@ -79,16 +94,15 @@ export default function TabsNavigator() {
         }}
       />
       <Tab.Screen
-        name="Perfil"
-        component={PerfilScreen}
+        name="FAQ"
+        component={FAQScreen}
         options={{
-          title: "Perfil",
+          title: "FAQ",
           tabBarIcon: ({ color, size }) => (
-            <MaterialIcons name="person" size={size} color={color} />
+            <MaterialIcons name="question-answer" size={size} color={color} />
           ),
         }}
       />
-      { }
       <Tab.Screen
         name="Documentos"
         component={DocumentosScreen}
@@ -96,6 +110,16 @@ export default function TabsNavigator() {
           title: "Documentos",
           tabBarIcon: ({ color, size }) => (
             <MaterialIcons name="description" size={size} color={color} />
+          ),
+        }}
+      />
+      <Tab.Screen
+        name="Perfil"
+        component={PerfilScreen}
+        options={{
+          title: "Perfil",
+          tabBarIcon: ({ color, size }) => (
+            <MaterialIcons name="person" size={size} color={color} />
           ),
         }}
       />

@@ -1,46 +1,129 @@
+import React, { createContext, useState, useContext, ReactNode, useEffect } from 'react';
+import AsyncStorage from '@react-native-async-storage/async-storage';
 
-import React, { createContext, useContext, useState } from "react";
-
-type User = {
-    email: string;
-} | null;
-
-type AuthContextType = {
-    user: User | null;
-    isAllowed: boolean;
-    login: (email: string) => boolean;
-    logout: () => void;
+// Definir tipo de usuario
+export interface User {
+  id: string;
+  email: string;
+  name?: string;
 }
 
-const AuthContext = createContext<AuthContextType | null>(null);
+// Definir tipo del contexto
+export interface AuthContextType {
+  user: User | null;
+  login: (email: string, password: string) => Promise<boolean>;
+  logout: () => Promise<void>;
+  register?: (email: string, password: string, name?: string) => Promise<boolean>;
+  isLoading: boolean; 
+}
+
+
+export const AuthContext = createContext<AuthContextType | undefined>(undefined);
 
 export const useAuth = () => {
-    const context = useContext(AuthContext);
-    if (!context) throw new Error('useAuth debe usarse dentro de AuthProvider');
-    return context;
+  const context = useContext(AuthContext);
+  if (!context) {
+    throw new Error('useAuth debe ser usado dentro de un AuthProvider');
+  }
+  return context;
+};
+
+// Provider
+interface AuthProviderProps {
+  children: ReactNode;
 }
 
-export const AuthProvider = ({children}: {children: React.ReactNode}) => {
-    const [user, setUser] = useState<User>(null);
-    const [isAllowed, setIsAllowed] = useState<boolean>(false);
+export const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
+  const [user, setUser] = useState<User | null>(null);
+  const [isLoading, setIsLoading] = useState<boolean>(true); 
 
-    const login = (email: string): boolean => {
-        const allowed = true;
-        if (allowed){
-            setUser({email});
-            setIsAllowed(allowed);
+  // Verificar si hay usuario al iniciar
+  useEffect(() => {
+    const checkAuthState = async () => {
+      try {
+        const storedUser = await AsyncStorage.getItem('user');
+        if (storedUser) {
+          setUser(JSON.parse(storedUser));
         }
-        return allowed;
-    }
+      } catch (error) {
+        console.error('Error al verificar estado de autenticación:', error);
+      } finally {
+        setIsLoading(false);
+      }
+    };
 
-    const logout = () => {
-        setUser(null);
-        setIsAllowed(false);
-    }
+    checkAuthState();
+  }, []);
 
-    return (
-        <AuthContext.Provider value={{user, isAllowed, login, logout}}>
-            {children}
-        </AuthContext.Provider>
-    );
-}
+  // Función de login
+  const login = async (email: string, password: string): Promise<boolean> => {
+    setIsLoading(true);
+    try {
+
+      const mockUser: User = {
+        id: '1',
+        email: email,
+        name: 'Usuario Ejemplo'
+      };
+      
+      setUser(mockUser);
+      await AsyncStorage.setItem('user', JSON.stringify(mockUser));
+      return true;
+    } catch (error) {
+      console.error('Error en login:', error);
+      return false;
+    } finally {
+      setIsLoading(false);
+    }
+  };
+
+  // Función de logout
+  const logout = async (): Promise<void> => {
+    setIsLoading(true);
+    try {
+      await AsyncStorage.removeItem('user');
+      setUser(null);
+    } catch (error) {
+      console.error('Error en logout:', error);
+    } finally {
+      setIsLoading(false);
+    }
+  };
+
+
+  const register = async (email: string, password: string, name?: string): Promise<boolean> => {
+    setIsLoading(true);
+    try {
+ 
+      const mockUser: User = {
+        id: '2',
+        email: email,
+        name: name || 'Nuevo Usuario'
+      };
+      
+      setUser(mockUser);
+      await AsyncStorage.setItem('user', JSON.stringify(mockUser));
+      return true;
+    } catch (error) {
+      console.error('Error en registro:', error);
+      return false;
+    } finally {
+      setIsLoading(false);
+    }
+  };
+
+
+  const value: AuthContextType = {
+    user,
+    login,
+    logout,
+    register,
+    isLoading, 
+  };
+
+  return (
+    <AuthContext.Provider value={value}>
+      {children}
+    </AuthContext.Provider>
+  );
+};
